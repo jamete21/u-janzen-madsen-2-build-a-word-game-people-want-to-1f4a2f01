@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MASHUP! — blend two words into one portmanteau. 8 rounds, 30 seconds each, 3 hearts.">
+<title>MASHUP! — the portmanteau word game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <div class="card title-card">
+      <h1 class="logo">MASH<span>UP!</span></h1>
+      <p class="tagline">Two words walk in. <strong>One word</strong> walks out.</p>
+
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><strong>The twist:</strong> every round gives you TWO words. Smash them
+            together into one blended word — a <em>portmanteau</em>.</li>
+          <li><strong>Example:</strong> BREAKFAST + LUNCH = <strong class="example-word">BRUNCH</strong>.
+            The blend keeps the start of the first word and the end of the second.</li>
+          <li><strong>Rules:</strong> 8 rounds, 30 seconds each. A right answer scores
+            points for speed plus a streak bonus. A wrong answer (or time running out)
+            costs one of your 3 hearts. Lose all 3 hearts and the game ends.</li>
+          <li><strong>Controls:</strong> type on your keyboard or tap the on-screen
+            keys. <strong>Enter</strong> (or CHECK) submits your word.
+            <strong>HINT</strong> reveals one letter for 25 points.</li>
+        </ol>
+      </div>
+
+      <div class="blend-demo" aria-hidden="true">
+        <span class="demo-word">BREAKFAST</span>
+        <span class="demo-plus">+</span>
+        <span class="demo-word">LUNCH</span>
+        <span class="demo-eq">=</span>
+        <span class="demo-word demo-answer">BRUNCH</span>
+      </div>
+
+      <button id="btn-start" class="big-btn">▶&nbsp; START BLENDING</button>
+      <p class="foot-note">8 rounds &bull; 30 seconds each &bull; 3 hearts &bull; no two games alike</p>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="card play-card">
+      <div class="hud">
+        <div class="hud-item">SCORE <strong id="score">0</strong></div>
+        <div class="hud-item">ROUND <strong id="round-label">1 / 8</strong></div>
+        <div class="hud-item">HEARTS <strong id="hearts">♥♥♥</strong></div>
+        <div class="hud-item">STREAK <strong id="streak">🔥 0</strong></div>
+      </div>
+
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+      <p class="timer-text"><span id="timer-seconds">30</span>s left</p>
+
+      <p class="prompt">Blend these two words into ONE word:</p>
+      <div class="sources">
+        <div class="source-card">
+          <div class="source-word" id="source-a">BREAKFAST</div>
+          <div class="source-hint" id="hint-a">the first meal of the day</div>
+        </div>
+        <div class="plus-sign">+</div>
+        <div class="source-card">
+          <div class="source-word" id="source-b">LUNCH</div>
+          <div class="source-hint" id="hint-b">the midday meal</div>
+        </div>
+      </div>
+
+      <div id="answer-slots" class="slots" aria-label="your answer"></div>
+      <p id="feedback" class="feedback" aria-live="polite">&nbsp;</p>
+
+      <div id="keyboard" class="keyboard"></div>
+
+      <div class="actions">
+        <button id="btn-hint" class="btn">💡 HINT (−25)</button>
+        <button id="btn-check" class="btn btn-primary">CHECK ✓</button>
+        <button id="btn-next" class="btn hidden">NEXT →</button>
+      </div>
+      <p class="foot-note">Type or tap letters • Enter checks • Backspace deletes</p>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="card end-card">
+      <h1 class="logo small-logo">MASH<span>UP!</span></h1>
+      <h2 id="end-title">GAME OVER</h2>
+      <div class="results">
+        <div class="result-row"><span>Final score</span><strong id="final-score">0</strong></div>
+        <div class="result-row"><span>Best streak</span><strong id="final-streak">0</strong></div>
+        <div class="result-row"><span>Rounds won</span><strong id="final-won">0 / 8</strong></div>
+      </div>
+      <h3>Blends you found</h3>
+      <ul id="found-list" class="found-list"></ul>
+      <p id="found-none" class="foot-note hidden">No blends found this time — give it another mash!</p>
+      <button id="btn-again" class="big-btn">↻&nbsp; PLAY AGAIN</button>
+    </div>
+  </section>
+
+</div>
+<script src="src/words.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
