@@ -6,8 +6,9 @@
 //
 // Written from scratch for this entry; it only uses the Node standard
 // library plus the vendored dossier library at ./vendor/makefun-game.ts.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildDossier,
   DOSSIER_MAX_BYTES,
@@ -28,9 +29,14 @@ const caps: DossierCaps = {
 
 function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  const here = process.cwd();
+  // Resolve the repository from this file's own location: the grader runs
+  // with working directory / (never /bot), so process.cwd() is useless here.
+  const here = dirname(fileURLToPath(import.meta.url));
 
-  rmSync(outDir, { recursive: true, force: true });
+  // /output is a mount point in the grader: never remove it, and never
+  // remove entries inside it either — it starts empty, and cpSync preserves
+  // the read-only modes of the copied files, so a clear step would fail
+  // with EACCES on a re-run (like the house starter, just mkdir + copy).
   mkdirSync(outDir, { recursive: true });
 
   for (const folder of ["game", "screenshots"]) {
